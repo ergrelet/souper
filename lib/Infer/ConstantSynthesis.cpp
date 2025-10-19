@@ -144,7 +144,7 @@ Inst *getConstConstraint(Inst::Kind K, unsigned OpNum, Inst *C,
     return (OpNum == 0) ?
       IC.getConst(llvm::APInt(1, true)) :
       IC.getInst(Inst::And, 1, {
-        IC.getInst(Inst::Ult, 1, { IC.getConst(llvm::APInt(C->Width, 2)), C }),
+        C->Width == 1 ? IC.getConst(llvm::APInt(1, false)) : IC.getInst(Inst::Ult, 1, { IC.getConst(llvm::APInt(C->Width, 2)), C }),
         IC.getInst(Inst::Ne, 1, { IC.getConst(llvm::APInt::getAllOnes(C->Width)), C })
       });
     
@@ -187,7 +187,7 @@ Inst *getConstConstraint(Inst::Kind K, unsigned OpNum, Inst *C,
     //  x <=u  0 (prefer x == 0)
     return (OpNum == 0) ?
       IC.getInst(Inst::And, 1, {
-          IC.getInst(Inst::Ult, 1, { IC.getConst(llvm::APInt(C->Width, 2)), C }),
+          C->Width == 1 ? IC.getConst(llvm::APInt(1, false)) : IC.getInst(Inst::Ult, 1, { IC.getConst(llvm::APInt(C->Width, 2)), C }),
           IC.getInst(Inst::Ne, 1, { IC.getConst(llvm::APInt::getAllOnes(C->Width)), C })
       }) :
       IC.getInst(Inst::And, 1, {
